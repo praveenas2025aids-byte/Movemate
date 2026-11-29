@@ -15,7 +15,7 @@ function CustomerLogin() {
         if (registerdata && data.phone === registerdata.phone && data.password === registerdata.password) {
             console.log("registerdata", registerdata);
             console.log("logindata", data);
-            alert("Customer login successful");
+            alert("Customer login success");
             navigate("/customerdashboard", { state: registerdata });
         } else {
             alert("Invalid phone number or password");
