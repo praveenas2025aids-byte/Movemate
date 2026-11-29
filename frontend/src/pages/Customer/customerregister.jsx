@@ -12,7 +12,7 @@ function CustomerRegister() {
     function onSubmit1(data) {
         console.log(data);
         alert("Customer registration successful");
-        navigate("/customerlogin", { state: data });
+        navigate("/customerlogin", { state: data }); 
     }
     return (
         <>

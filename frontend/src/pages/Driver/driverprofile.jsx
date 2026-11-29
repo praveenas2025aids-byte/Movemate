@@ -12,7 +12,7 @@ function DriverProfile() {
                     <h1 className="text-3xl font-bold text-blue-900 text-center mb-2">Driver Profile</h1>
                     <p className="text-slate-500 text-center mb-10">View your personal information</p>
                     <div className="bg-white p-8 rounded-3xl shadow-lg">
-                        <h2 className="text-2xl font-bold text-slate-800 mb-6">Personal Details</h2>
+                        <h2 className="text-2xl font-bold text-slate-800 mb-6">Driver's Personal Details</h2>
                         {formdata ? (
                             <div className="space-y-5">
                                 <p className="text-slate-700"><span className="font-semibold">Driver Name:</span> {formdata.name}</p>
