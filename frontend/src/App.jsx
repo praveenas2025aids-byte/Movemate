@@ -21,6 +21,7 @@ import MyQuotations from "./pages/Driver/myquotations";
 import DriverProfile from "./pages/Driver/driverprofile";
 import DriverReviews from "./pages/Driver/driverreviews";
 import TripStatus from "./pages/Driver/tripstatus";
+import CustomerProfile from "./pages/customer/customerprofile";
 
 function App() {
     return (
@@ -46,6 +47,7 @@ function App() {
                 <Route path="/tripstatus" element={<TripStatus />} />
 
                 <Route path="/bookingdetails" element={<BookingDetails />} />
+                <Route path="/customerprofile" element={<CustomerProfile />} />
             </Routes>
         </BrowserRouter>
     );

@@ -25,6 +25,7 @@ function CustomerDashboard() {
                             <button onClick={() => navigate("/createrequests")} className="bg-blue-600 text-white py-5 px-4 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">Create Goods Request</button>
                             <button onClick={() => navigate("/myrequests")} className="bg-blue-600 text-white py-5 px-4 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Requests</button>
                             <button onClick={() => navigate("/viewquotations")} className="bg-blue-600 text-white py-5 px-4 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">View Quotations</button>
+                            <button onClick={() => navigate("/customerprofile", { state: { phone: registerdata?.phone } })} className="bg-blue-600 text-white py-5 px-4 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Profile</button>
                             <button onClick={() => navigate("/")} className="border border-red-500 text-red-600 py-5 px-4 rounded-xl font-semibold hover:bg-red-50 transition duration-200">Logout</button>
                         </div>
                         {/* <button onClick={checkendpoint} >button</button> */}
