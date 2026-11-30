@@ -3,17 +3,31 @@ import { useNavigate } from "react-router-dom";
 import { driverregisterschema } from "../../components/FormSchema/driverregisterschema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../../components/api";
 
 function DriverRegister() {
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(driverregisterschema)
     });
-    function onSubmit1(data) {
+
+    const onSubmit1 = async (data) => {
         console.log(data);
-        alert("Driver registration successful");
-        navigate("/driverlogin", { state: data });
-    }
+
+        try {
+            const response = await API.post("/api/users/driver/register", data);
+            console.log(response.data);
+
+            if (response.data.success === true) {
+                alert("Driver registration successful");
+                navigate("/driverlogin");
+            }
+        } catch (error) {
+            console.log(error.response?.data);
+            alert(error.response?.data?.message || "Driver registration failed");
+        }
+    };
+
     return (
         <>
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
@@ -41,4 +55,5 @@ function DriverRegister() {
         </>
     );
 }
+
 export default DriverRegister;

@@ -3,17 +3,31 @@ import { useNavigate } from "react-router-dom";
 import { customerregisterschema } from "../../components/FormSchema/customerregisterschema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../../components/api";
 
 function CustomerRegister() {
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(customerregisterschema)
     });
-    function onSubmit1(data) {
+
+    const onSubmit1 = async (data) => {
         console.log(data);
-        alert("Customer registration successful");
-        navigate("/customerlogin", { state: data }); 
-    }
+
+        try {
+            const response = await API.post("/api/users/customer/register", data);
+            console.log(response.data);
+
+            if (response.data.success === true) {
+                alert("Customer registration successful");
+                navigate("/customerlogin");
+            }
+        } catch (error) {
+            console.log(error.response?.data);
+            alert(error.response?.data?.message || "Customer registration failed");
+        }
+    };
+
     return (
         <>
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
@@ -44,4 +58,5 @@ function CustomerRegister() {
         </>
     );
 }
+
 export default CustomerRegister;
