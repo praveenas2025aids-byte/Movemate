@@ -11,7 +11,7 @@ function SubmitQuotation() {
     });
     function onSubmit(data) {
         console.log(data);
-        alert("Quotation submitted successful");
+        alert("Quotation submitted success");
         navigate("/myquotations", { state: data });
     }
     return (
