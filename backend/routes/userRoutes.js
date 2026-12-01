@@ -7,7 +7,5 @@ const { registerCustomer, registerDriver, loginCustomer, loginDriver } = require
 router.post("/customer/register", registerCustomer);
 router.post("/driver/register", registerDriver);
 
-router.post("/customer/login", loginCustomer);
-router.post("/driver/login", loginDriver);
 
 module.exports = router;

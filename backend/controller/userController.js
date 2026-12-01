@@ -1,12 +1,11 @@
 
 const User = require("../models/user");
 
-
-const loginCustomer = async (req, res) => {
+const registerCustomer = async (req, res) => {
     try {
-        const { phone, password } = req.body;
+        const { name, phone, email, address, password } = req.body;
 
-        if (!phone || !password) {
+        if (!name || !phone || !email || !address || !password) {
             return res.status(400).json({
                 success: false,
                 message: "All fields must be filled"
@@ -15,42 +14,41 @@ const loginCustomer = async (req, res) => {
 
         const existinguser = await User.findOne({ phone });
 
-        if (!existinguser) {
-            return res.status(404).json({
+        console.log(existinguser);
+
+        if (existinguser) {
+            return res.status(409).json({
                 success: false,
-                message: "User not found"
+                message: "Mobile number already exists",
+                data: phone
             });
         }
 
-        if (existinguser.password !== password) {
-            return res.status(401).json({
-                success: false,
-                message: "Invalid credentials"
-            });
-        }
+        const data = new User({
+            name,
+            phone,
+            email,
+            address,
+            password,
+            role: "customer"
+        });
 
-        if (existinguser.role !== "customer") {
-            return res.status(403).json({
-                success: false,
-                message: "This account is not a customer account"
-            });
-        }
+        await data.save();
 
         res.status(200).json({
             success: true,
-            message: "Customer login successful",
-            data: existinguser
+            message: "Customer registered successfully",
+            data: data
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: "Customer login failed",
+            message: "Customer registration failed",
             data: error
         });
     }
 };
-
 
 
 const registerDriver = async (req, res) => {
