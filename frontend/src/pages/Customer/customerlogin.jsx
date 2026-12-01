@@ -1,26 +1,33 @@
 
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { loginschema } from "../../components/FormSchema/loginschema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../../components/api";
 
 function CustomerLogin() {
-    const location = useLocation();
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(loginschema)
     });
-    function onSubmit(data) {
-        const registerdata = location.state;
-        if (registerdata && data.phone === registerdata.phone && data.password === registerdata.password) {
-            console.log("registerdata", registerdata);
-            console.log("logindata", data);
-            alert("Customer login success");
-            navigate("/customerdashboard", { state: registerdata });
-        } else {
-            alert("Invalid phone number or password");
+
+    const onSubmit = async (data) => {
+        console.log(data);
+
+        try {
+            const response = await API.post("/api/customer/login", data);
+            console.log(response.data);
+
+            if (response.data.success === true) {
+                alert("Customer login successful");
+                navigate("/customerdashboard", { state: response.data.user });
+            }
+        } catch (error) {
+            console.log(error.response.data);
+            
         }
-    }
+    };
+
     return (
         <>
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
@@ -42,4 +49,5 @@ function CustomerLogin() {
         </>
     );
 }
+
 export default CustomerLogin;

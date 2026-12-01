@@ -15,7 +15,7 @@ function CustomerRegister() {
         console.log(data);
 
         try {
-            const response = await API.post("/api/users/customer/register", data);
+            const response = await API.post("/api/customer/register", data);
             console.log(response.data);
 
             if (response.data.success === true) {
@@ -23,10 +23,10 @@ function CustomerRegister() {
                 navigate("/customerlogin");
             }
         } catch (error) {
-            console.log(error.response?.data);
-            alert(error.response?.data?.message || "Customer registration failed");
+            console.log(error.response.data);
+           
         }
-    };
+    }
 
     return (
         <>

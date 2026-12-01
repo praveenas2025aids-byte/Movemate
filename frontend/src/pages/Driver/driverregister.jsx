@@ -15,7 +15,7 @@ function DriverRegister() {
         console.log(data);
 
         try {
-            const response = await API.post("/api/users/driver/register", data);
+            const response = await API.post("/api/driver/register", data);
             console.log(response.data);
 
             if (response.data.success === true) {
@@ -23,8 +23,8 @@ function DriverRegister() {
                 navigate("/driverlogin");
             }
         } catch (error) {
-            console.log(error.response?.data);
-            alert(error.response?.data?.message || "Driver registration failed");
+            console.log(error.response.data);
+            
         }
     };
 
@@ -42,7 +42,7 @@ function DriverRegister() {
                         <input type="text" placeholder="Enter your phone number" {...register("phone")} className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
                         <p className="text-red-500 text-sm mt-1 mb-4">{errors.phone?.message}</p>
                         <label className="block text-slate-700 font-semibold mb-2">Experience (in years):</label>
-                        <input type="text" placeholder="Enter your experience" {...register("experience")} className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
+                        <input type="number" placeholder="Enter your experience" {...register("experience", { valueAsNumber: true })} className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
                         <p className="text-red-500 text-sm mt-1 mb-4">{errors.experience?.message}</p>
                         <label className="block text-slate-700 font-semibold mb-2">Password:</label>
                         <input type="password" placeholder="Create your password" {...register("password")} className="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
