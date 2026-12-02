@@ -26,7 +26,7 @@ function MyQuotations() {
                                 <p className="text-slate-500">No quotations submitted yet.</p>
                             </div>
                         )}
-                        <button onClick={() => navigate("/driverdashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200 mt-8">Back to Dashboard</button>
+                        <button onClick={() => navigate("/driver/dashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200 mt-8">Back to Dashboard</button>
                     </div>
                 </div>
             </div>

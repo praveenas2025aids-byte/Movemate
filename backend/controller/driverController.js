@@ -1,7 +1,9 @@
 
 const Driver = require("../models/driver")
 const bcrypt = require("bcrypt")
-
+const jwt =require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const registerDriver = async (req, res) => {
     try {
         const { name, phone, experience, password } = req.body;

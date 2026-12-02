@@ -12,7 +12,7 @@ function CreateRequests() {
     function onSubmit(data) {
         console.log(data);
         alert("Goods request submitted successfully");
-        navigate("/myrequests", { state: data });
+        navigate("/customer/myrequests", { state: data });
     }
     return (
         <>

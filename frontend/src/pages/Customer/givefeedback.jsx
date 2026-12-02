@@ -12,7 +12,7 @@ function GiveFeedback() {
     function onSubmit(data) {
         console.log(data);
         alert("Feedback submitted successfully");
-        navigate("/customerdashboard");
+        navigate("/customer/dashboard");
     }
     return (
         <>
@@ -29,7 +29,7 @@ function GiveFeedback() {
                         <p className="text-red-500 text-sm mt-1 mb-6">{errors.feedback?.message}</p>
                         <button type="submit" className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Submit Feedback</button>
                     </form>
-                    <button onClick={() => navigate("/customerdashboard")} className="w-full border border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-200 mt-4">Back to Dashboard</button>
+                    <button onClick={() => navigate("/customer/dashboard")} className="w-full border border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-200 mt-4">Back to Dashboard</button>
                 </div>
             </div>
         </>

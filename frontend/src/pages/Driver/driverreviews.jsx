@@ -18,7 +18,7 @@ function DriverReviews() {
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 text-center mb-8">
                             <p className="text-slate-500">No customer reviews available yet.</p>
                         </div>
-                        <button onClick={() => navigate("/driverdashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Back to Dashboard</button>
+                        <button onClick={() => navigate("/driver/dashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Back to Dashboard</button>
                     </div>
                 </div>
             </div>

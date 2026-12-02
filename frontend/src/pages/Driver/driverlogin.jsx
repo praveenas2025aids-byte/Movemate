@@ -20,7 +20,7 @@ function DriverLogin() {
 
             if (response.data.success === true) {
                 alert("Driver login successful");
-                navigate("/driverdashboard", { state: response.data.user });
+                navigate("/driver", { state: response.data.user });
             }
         } catch (error) {
             console.log(error.response.data);

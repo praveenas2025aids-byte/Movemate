@@ -15,8 +15,8 @@ function AvailableRequests() {
                             <p className="text-slate-500">No customer requests available yet.</p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-4">
-                            <button onClick={() => navigate("/submitquotation")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Submit Quotation</button>
-                            <button onClick={() => navigate("/driverdashboard")} className="w-full border border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-200">Back to Dashboard</button>
+                            <button onClick={() => navigate("/driver/submitquotation")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Submit Quotation</button>
+                            <button onClick={() => navigate("/driver/dashboard")} className="w-full border border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-200">Back to Dashboard</button>
                         </div>
                     </div>
                 </div>

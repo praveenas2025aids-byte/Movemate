@@ -19,12 +19,14 @@ function CustomerLogin() {
             console.log(response.data);
 
             if (response.data.success === true) {
+
+                localStorage.setItem("token", response.data.token);
+
                 alert("Customer login successful");
-                navigate("/customerdashboard", { state: response.data.user });
+                navigate("/customer", { state: response.data.user });
             }
         } catch (error) {
             console.log(error.response.data);
-            
         }
     };
 

@@ -24,10 +24,10 @@ function DriverDashboard() {
                     <div className="bg-white p-8 rounded-3xl shadow-lg">
                         <h2 className="text-2xl font-bold text-slate-800 text-center mb-8">What would you like to do?</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <button onClick={() => navigate("/availablerequests")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">View Available Requests</button>
-                            <button onClick={() => navigate("/myquotations")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Quotations</button>
-                            <button onClick={() => navigate("/driverprofile", { state: driverdata })} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Profile</button>
-                            <button onClick={() => navigate("/driverreviews")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">View My Reviews</button>
+                            <button onClick={() => navigate("/driver/availablerequests")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">View Available Requests</button>
+                            <button onClick={() => navigate("/driver/myquotations")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Quotations</button>
+                            <button onClick={() => navigate("/driver/profile", { state: driverdata })} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">My Profile</button>
+                            <button onClick={() => navigate("/driver/reviews")} className="bg-blue-600 text-white py-4 px-5 rounded-xl font-semibold hover:bg-blue-700 transition duration-200">View My Reviews</button>
                             <button onClick={() => navigate("/")} className="border border-red-500 text-red-600 py-4 px-5 rounded-xl font-semibold hover:bg-red-50 transition duration-200 sm:col-span-2">Logout</button>
                         </div>
                         {/* <button onClick={checkendpoint}>button</button> */}

@@ -12,7 +12,7 @@ function SubmitQuotation() {
     function onSubmit(data) {
         console.log(data);
         alert("Quotation submitted success");
-        navigate("/myquotations", { state: data });
+        navigate("/driver/myquotations", { state: data });
     }
     return (
         <>

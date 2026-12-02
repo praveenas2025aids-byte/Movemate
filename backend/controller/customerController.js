@@ -2,6 +2,9 @@
 const Customer = require("../models/customer")
 const bcrypt = require("bcrypt")
 const Driver = require("../models/driver");
+const jwt =require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const registerCustomer = async (req, res) => {
     try {
         const { name, phone, email, address, password } = req.body;
@@ -60,6 +63,7 @@ const registerCustomer = async (req, res) => {
 }
 
 
+
 const loginCustomer = async (req, res) => {
     try {
         const { phone, password } = req.body;
@@ -70,24 +74,31 @@ const loginCustomer = async (req, res) => {
             return res.status(404).json({
                 success: false,
                 message: "No Customer Exists"
-            })
+            });
         }
 
         const validpassword = await bcrypt.compare(
             password,
             customer.password
-        )
+        );
 
         if (!validpassword) {
             return res.status(400).json({
                 success: false,
                 message: "Password is wrong"
-            })
+            });
         }
+
+        const token = jwt.sign(
+            { id: customer._id, role: "customer" },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
 
         res.status(200).json({
             success: true,
             message: "Customer Login Successful",
+            token: token,
             user: {
                 id: customer._id,
                 name: customer.name,
@@ -95,14 +106,14 @@ const loginCustomer = async (req, res) => {
                 email: customer.email,
                 address: customer.address
             }
-        })
+        });
 
     } catch (error) {
         res.status(500).json({
             success: false,
             message: "Customer Login Failed",
             data: error.message
-        })
+        });
     }
 }
 
