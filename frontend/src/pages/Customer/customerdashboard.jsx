@@ -34,7 +34,7 @@ function CustomerDashboard() {
                 <div className="max-w-5xl mx-auto">
                     <div className="bg-white p-8 rounded-2xl shadow-md text-center mb-8">
                         <h1 className="text-3xl font-bold text-blue-900 mb-3">Customer Dashboard</h1>
-                        <h3 className="text-xl font-semibold text-slate-700 mb-3">Welcome to MoveMate!</h3>
+                        <h3 className="text-xl font-semibold text-slate-700 mb-3">Welcome to MoveMate</h3>
                         <p className="text-slate-500">{registerdata ? `Phone Number: ${registerdata.phone}` : "Welcome, Customer"}</p>
                     </div>
 
