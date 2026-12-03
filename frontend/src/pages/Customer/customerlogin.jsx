@@ -34,7 +34,7 @@ function CustomerLogin() {
         <>
             <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
                 <div className="bg-white w-full max-w-md p-8 rounded-3xl shadow-lg">
-                    <h1 className="text-3xl font-bold text-blue-900 text-center mb-2">Customer Login</h1>
+                    <h1 className="text-3xl font-bold text-blue-900 text-center mb-2">Customers Login</h1>
                     <p className="text-slate-500 text-center mb-8">Welcome back to MoveMate</p>
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <label className="block text-slate-700 font-semibold mb-2">Phone Number:</label>
