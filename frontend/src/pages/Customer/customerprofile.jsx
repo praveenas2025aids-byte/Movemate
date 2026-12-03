@@ -1,10 +1,30 @@
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../../components/api";
 
 function CustomerProfile() {
-    const location = useLocation();
     const navigate = useNavigate();
-    const userdata = location.state;
+    const [userdata, setUserdata] = useState(null);
+
+    useEffect(() => {
+        const getProfile = async () => {
+            try {
+                const response = await API.get("/api/customer/profile", {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
+
+                setUserdata(response.data.data);
+
+            } catch (error) {
+                console.log(error);
+            }
+        };
+
+        getProfile();
+    }, []);
 
     return (
         <>
@@ -14,11 +34,20 @@ function CustomerProfile() {
 
                     {userdata ? (
                         <>
+                            <label className="block text-slate-500 font-semibold mb-2">Name:</label>
+                            <p className="text-slate-800 text-lg mb-6">{userdata.name}</p>
+
                             <label className="block text-slate-500 font-semibold mb-2">Phone Number:</label>
                             <p className="text-slate-800 text-lg mb-6">{userdata.phone}</p>
+
+                            <label className="block text-slate-500 font-semibold mb-2">Email:</label>
+                            <p className="text-slate-800 text-lg mb-6">{userdata.email}</p>
+
+                            <label className="block text-slate-500 font-semibold mb-2">Address:</label>
+                            <p className="text-slate-800 text-lg mb-6">{userdata.address}</p>
                         </>
                     ) : (
-                        <p className="text-black-600 text-center mb-6">Customer details not available</p>
+                        <p className="text-slate-600 text-center mb-6">Loading customer details...</p>
                     )}
 
                     <button onClick={() => navigate("/customer/dashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700">Back to Dashboard</button>

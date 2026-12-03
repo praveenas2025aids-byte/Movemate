@@ -52,11 +52,7 @@ const registerDriver = async (req, res) => {
             })
         }
 
-        res.status(500).json({
-            success: false,
-            message: "Driver Registration Failed",
-            data: error.message
-        })
+       next(error);
     }
 }
 
@@ -97,13 +93,27 @@ const loginDriver = async (req, res) => {
             }
         })
 
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Driver Login Failed",
-            data: error.message
-        })
+    } catch(error){
+        next(error)
     }
 }
 
-module.exports = { registerDriver, loginDriver };
+const getDriverProfile = async (req, res) => {
+    try {
+        const driverdata = await Driver.findById(req.user.id).select("-password");
+
+        res.status(200).json({
+            success: true,
+            message: "Driver data fetched successfully",
+            data: driverdata
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+module.exports = { registerDriver, loginDriver,getDriverProfile };

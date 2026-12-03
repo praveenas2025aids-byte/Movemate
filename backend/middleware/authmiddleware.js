@@ -1,14 +1,16 @@
+
 const jwt = require("jsonwebtoken");
 const Customer = require("../models/customer");
+const Driver = require("../models/driver");
 
 const authmiddleware = async (req, res, next) => {
     try {
 
-        
+        //auth header
         const authheader = req.headers.authorization;
 
-        
-        if (!authheader || !authheader.startsWith("Bearer")) {
+        //checking header
+        if (!authheader || !authheader.startsWith("Bearer ")) {
             return res.status(400).json({
                 success: false,
                 message: "Access denied, Token required"
@@ -22,18 +24,31 @@ const authmiddleware = async (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        const user = await Customer.findById(decoded.id).select("_id");
+        let user;
+
+        if (decoded.role === "customer") {
+            user = await Customer.findById(decoded.id).select("_id");
+        }
+        else if (decoded.role === "driver") {
+            user = await Driver.findById(decoded.id).select("_id");
+        }
+        else {
+            return res.status(403).json({
+                success: false,
+                message: "Invalid user role"
+            });
+        }
 
         if (!user) {
             return res.status(400).json({
                 success: false,
-                message: "Customer account not found"
+                message: "User account not found"
             });
         }
 
         req.user = {
             id: user._id,
-            role: "customer"
+            role: decoded.role
         };
 
         next();

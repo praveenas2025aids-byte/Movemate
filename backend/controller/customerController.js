@@ -54,11 +54,7 @@ const registerCustomer = async (req, res) => {
             })
         }
 
-        res.status(500).json({
-            success: false,
-            message: "Customer Registration Failed",
-            data: error.message
-        })
+        next(error);
     }
 }
 
@@ -108,12 +104,8 @@ const loginCustomer = async (req, res) => {
             }
         });
 
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Customer Login Failed",
-            data: error.message
-        });
+    } catch(error){
+        next(error)
     }
 }
 
@@ -136,4 +128,43 @@ const getDrivers = async (req, res) => {
         })
     }
 }
-module.exports = { registerCustomer, loginCustomer , getDrivers };
+
+
+const getDriverById = async (req, res) => {
+    try {
+        const  id  = req.body;
+
+        const driverdata = await Driver.findById(id).select("-password");
+
+        res.status(200).json({
+            success: true,
+            message: "Driver data fetched successfully",
+            data: driverdata
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+const getCustomerProfile = async (req, res) => {
+    try {
+        const customerdata = await Customer.findById(req.user.id).select("-password");
+
+        res.status(200).json({
+            success: true,
+            message: "Customer data fetched successfully",
+            data: customerdata
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+module.exports = { registerCustomer, loginCustomer , getDrivers, getDriverById, getCustomerProfile};
