@@ -6,10 +6,10 @@ const Driver = require("../models/driver");
 const authmiddleware = async (req, res, next) => {
     try {
 
-        //auth header
+       
         const authheader = req.headers.authorization;
 
-        //checking header
+       
         if (!authheader || !authheader.startsWith("Bearer ")) {
             return res.status(400).json({
                 success: false,

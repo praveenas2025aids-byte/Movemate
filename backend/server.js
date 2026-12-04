@@ -6,11 +6,29 @@ const dotenv = require("dotenv");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 dotenv.config();
 connectDB();
+
+const app = express();
+
+const allowedorigins = [
+    "http://localhost:5173"
+]
+
+const corsOptions = {
+    origin: function(origin, callback) {
+        if (!origin || allowedorigins.includes(origin)) {
+            callback(null, true)
+        } else {
+            callback(new Error("Not allowed by CORS"))
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}
 const customerRoutes = require("./routes/customerRoutes");
 const driverRoutes = require("./routes/driverRoutes");
-const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(cors(corsOptions))
+
+app.use(express.json())
 
 app.use("/api/customer", customerRoutes);
 app.use("/api/driver", driverRoutes);
