@@ -20,7 +20,7 @@ function DriverRegister() {
 
             if (response.data.success === true) {
                 alert("Driver registration successful");
-                navigate("/driverlogin");
+                navigate("/login");
             }
         } catch (error) {
             console.log(error.response.data);
@@ -49,7 +49,7 @@ function DriverRegister() {
                         <p className="text-red-500 text-sm mt-1 mb-6">{errors.password?.message}</p>
                         <button type="submit" className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">Register</button>
                     </form>
-                    <p className="text-center text-slate-500 mt-6">Already registered? <span onClick={() => navigate("/driverlogin")} className="text-blue-600 font-semibold cursor-pointer hover:underline">Login</span></p>
+                    <p className="text-center text-slate-500 mt-6">Already registered? <span onClick={() => navigate("/login")} className="text-blue-600 font-semibold cursor-pointer hover:underline">Login</span></p>
                 </div>
             </div>
         </>

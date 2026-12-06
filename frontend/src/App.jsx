@@ -8,7 +8,7 @@ import CustomerLayout from "./pages/Customer/customerlayout";
 import DriverLayout from "./pages/Driver/driverlayout";
 
 import CustomerRegister from "./pages/Customer/customerregister";
-import CustomerLogin from "./pages/Customer/customerlogin";
+import Login from "./pages/login";
 import CustomerDashboard from "./pages/Customer/customerdashboard";
 import CreateRequests from "./pages/Customer/createrequests";
 import ViewQuotations from "./pages/Customer/viewquotations";
@@ -17,7 +17,7 @@ import CustomerProfile from "./pages/Customer/customerprofile";
 import Driverdetails from "./pages/Customer/driverdetails";
 
 import DriverRegister from "./pages/Driver/driverregister";
-import DriverLogin from "./pages/Driver/driverlogin";
+
 import DriverDashboard from "./pages/Driver/driverdashboard";
 import AvailableRequests from "./pages/Driver/availablerequests";
 import MyRequests from "./pages/Driver/myrequests";
@@ -27,6 +27,7 @@ import DriverProfile from "./pages/Driver/driverprofile";
 import DriverReviews from "./pages/Driver/driverreviews";
 import TripStatus from "./pages/Driver/tripstatus";
 
+
 function App() {
     return (
         <BrowserRouter>
@@ -35,10 +36,10 @@ function App() {
                 <Route path="/" element={<Home />} />
 
                 <Route path="/customerregister" element={<CustomerRegister />} />
-                <Route path="/customerlogin" element={<CustomerLogin />} />
+                <Route path="/login" element={<Login />} />
 
                 <Route path="/driverregister" element={<DriverRegister />} />
-                <Route path="/driverlogin" element={<DriverLogin />} />
+                
 
                 <Route path="/customer" element={<CustomerLayout />}>
                     <Route path="dashboard" element={<CustomerDashboard />} />
