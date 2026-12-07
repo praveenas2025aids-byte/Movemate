@@ -75,25 +75,7 @@ const getDrivers = async (req, res) => {
     }
 };
 
-const getDriverById = async (req, res) => {
-    try {
-        const { id } = req.query;
 
-        const driverdata = await Driver.findById(id).select("-password");
-
-        res.status(200).json({
-            success: true,
-            message: "Driver data fetched successfully",
-            data: driverdata
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
 
 const getCustomerProfile = async (req, res) => {
     try {
@@ -113,9 +95,77 @@ const getCustomerProfile = async (req, res) => {
     }
 };
 
+
+const getDriverProfile = async (req, res) => {
+    try {
+        const driverdata = await Driver.findById(req.user.id).select("-password");
+
+        res.status(200).json({
+            success: true,
+            message: "Driver data fetched successfully",
+            data: driverdata
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+const updateDriverProfile = async (req, res, next) => {
+    try {
+        const { id, name, phone, experience } = req.body;
+
+        const update = {};
+
+        if (id === undefined) {
+            return res.status(400).json({
+                success: false,
+                message: "Need id to update"
+            });
+        }
+
+        if (name !== undefined) update.name = name;
+        if (phone !== undefined) update.phone = phone;
+        if (experience !== undefined) update.experience = experience;
+
+        if (Object.keys(update).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No valid data"
+            });
+        }
+
+        const updateddriver = await Driver.findByIdAndUpdate(
+            id,
+            update,
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
+
+        if (!updateddriver) {
+            return res.status(404).json({
+                success: false,
+                message: "Driver not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Driver data updated successfully",
+            data: updateddriver
+        });
+
+    }
+    catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     registerCustomer,
     getDrivers,
-    getDriverById,
-    getCustomerProfile
+    getCustomerProfile,updateDriverProfile  
 };

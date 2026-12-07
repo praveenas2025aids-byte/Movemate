@@ -11,6 +11,8 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const customerRoutes = require("./routes/customerRoutes");
 const driverRoutes = require("./routes/driverRoutes");
 const authRoutes = require("./routes/authRoutes");
+const limiter = require("./middleware/ratelimitmiddleware");
+
 
 connectDB();
 
@@ -35,10 +37,10 @@ const corsOptions = {
 app.use(cors(corsOptions))
 
 app.use(express.json());
-
-app.use("/api/customer", customerRoutes);
-app.use("/api/driver", driverRoutes);
-app.use("/api/auth", authRoutes);
+app.use(limiter)
+app.use("/api/customer", limiter,customerRoutes);
+app.use("/api/driver",limiter, driverRoutes);
+app.use("/api/auth",limiter, authRoutes);
 
 app.use(errormiddleware);
 

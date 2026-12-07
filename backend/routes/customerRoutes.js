@@ -4,8 +4,8 @@ const router = express.Router();
 const {
     registerCustomer,
     getDrivers,
-    getDriverById,
-    getCustomerProfile
+    getCustomerProfile,
+    updateDriverProfile
 } = require("../controller/customerController");
 
 const authmiddleware = require("../middleware/authmiddleware");
@@ -15,8 +15,8 @@ router.post("/register", registerCustomer);
 
 router.get("/drivers", authmiddleware, authorizedrole("customer"), getDrivers);
 
-router.get("/driverdetails", authmiddleware, authorizedrole("customer"), getDriverById);
-
 router.get("/profile", authmiddleware, authorizedrole("customer"), getCustomerProfile);
+
+router.patch("/driverprofile", authmiddleware, authorizedrole("customer"), updateDriverProfile);
 
 module.exports = router;
