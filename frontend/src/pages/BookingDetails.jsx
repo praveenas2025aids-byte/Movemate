@@ -15,7 +15,7 @@ function BookingDetails() {
                             <p className="text-slate-700"><span className="font-semibold">Customer Name:</span></p>
                             <p className="text-slate-700"><span className="font-semibold">Driver Name:</span></p>
                             <p className="text-slate-700"><span className="font-semibold">Pickup Location:</span></p>
-                            <p className="text-slate-700"><span className="font-semibold">Destination:</span></p>
+                            <p className="text-slate-700"><span className="font-semibold">Destination Place:</span></p>
                             <p className="text-slate-700"><span className="font-semibold">Vehicle Type:</span></p>
                             <p className="text-slate-700"><span className="font-semibold">Vehicle Registration Number:</span></p>
                             <p className="text-slate-700"><span className="font-semibold">Quotation Amount:</span></p>
