@@ -47,7 +47,7 @@ function CustomerProfile() {
                             <p className="text-slate-800 text-lg mb-6">{userdata.address}</p>
                         </>
                     ) : (
-                        <p className="text-slate-600 text-center mb-6">Loading customer details...</p>
+                        <p className="text-slate-600 text-center mb-6">Loading customer details..</p>
                     )}
 
                     <button onClick={() => navigate("/customer/dashboard")} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700">Back to Dashboard</button>
