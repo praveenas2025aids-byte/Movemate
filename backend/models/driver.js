@@ -23,7 +23,10 @@ const driverSchema = new mongoose.Schema({
         type: String,
         required: true,
         minlength: [8, "Password must be 8 characters"]
-    }
+    },profilePhotoKey: {
+    type: String,
+    default: null
+}
 })
 
 module.exports = mongoose.model("Driver", driverSchema);
