@@ -19,7 +19,7 @@ connectDB();
 const app = express();
 
 const allowedorigins = [
-    "http://localhost:5173"
+    "http://localhost:5173","https://movemate-k6jq.vercel.app"
 ]
 
 const corsOptions = {
