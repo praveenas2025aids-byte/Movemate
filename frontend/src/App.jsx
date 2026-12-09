@@ -2,7 +2,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/home";
-import BookingDetails from "./pages/bookingdetails";
+
 
 import CustomerLayout from "./pages/Customer/customerlayout";
 import DriverLayout from "./pages/Driver/driverlayout";
@@ -62,7 +62,7 @@ function App() {
                     <Route path="tripstatus" element={<TripStatus />} />
                 </Route>
 
-                <Route path="/bookingdetails" element={<BookingDetails />} />
+                
 
             </Routes>
         </BrowserRouter>
