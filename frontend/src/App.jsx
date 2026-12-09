@@ -1,7 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/home";
+import HomePage from "./pages/homepage";
 
 
 import CustomerLayout from "./pages/Customer/customerlayout";
@@ -33,7 +33,7 @@ function App() {
         <BrowserRouter>
             <Routes>
 
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<HomePage />} />
 
                 <Route path="/customerregister" element={<CustomerRegister />} />
                 <Route path="/login" element={<Login />} />
