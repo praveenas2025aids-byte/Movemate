@@ -19,7 +19,7 @@ function DriverRegister() {
             console.log(response.data);
 
             if (response.data.success === true) {
-                alert("Driver registration successful");
+                alert("Driver registration successful!");
                 navigate("/login");
             }
         } catch (error) {
