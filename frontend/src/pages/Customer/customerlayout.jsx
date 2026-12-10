@@ -9,7 +9,7 @@ function CustomerLayout() {
                 <Link to={"/customer/myrequests"}>My Requests</Link>
                 <Link to={"/customer/viewquotations"}>View Quotations</Link>
                 <Link to={"/customer/profile"}>My Profile</Link>
-                <Link to={"/customer/givefeedback"}>Give Feedback</Link>
+                
                 <Link to={"/customer/driverdetails"}>Driver Details</Link>
             </nav>
             <Outlet />

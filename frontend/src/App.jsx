@@ -20,7 +20,7 @@ import DriverRegister from "./pages/Driver/driverregister";
 
 import DriverDashboard from "./pages/Driver/driverdashboard";
 import AvailableRequests from "./pages/Driver/availablerequests";
-import MyRequests from "./pages/Driver/myrequests";
+import MyRequests from "./pages/Customer/myrequests";
 import SubmitQuotation from "./pages/Driver/submitquotation";
 import MyQuotations from "./pages/Driver/myquotations";
 import DriverProfile from "./pages/Driver/driverprofile";
@@ -46,7 +46,7 @@ function App() {
                     <Route path="createrequests" element={<CreateRequests />} />
                     <Route path="myrequests" element={<MyRequests />} />
                     <Route path="viewquotations" element={<ViewQuotations />} />
-                    <Route path="givefeedback" element={<GiveFeedback />} />
+                    <Route path="givefeedback/:requestId" element={<GiveFeedback />} />
                     <Route path="profile" element={<CustomerProfile />} />
                     <Route path="driverdetails" element={<Driverdetails />} />
                 </Route>
@@ -54,8 +54,8 @@ function App() {
                 <Route path="/driver" element={<DriverLayout />}>
                     <Route path="dashboard" element={<DriverDashboard />} />
                     <Route path="availablerequests" element={<AvailableRequests />} />
-                    <Route path="myrequests" element={<MyRequests />} />
-                    <Route path="submitquotation" element={<SubmitQuotation />} />
+                    
+                    <Route path="submitquotation/:requestId" element={<SubmitQuotation />} />
                     <Route path="myquotations" element={<MyQuotations />} />
                     <Route path="profile" element={<DriverProfile />} />
                     <Route path="reviews" element={<DriverReviews />} />
