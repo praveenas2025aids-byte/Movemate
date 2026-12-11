@@ -1,6 +1,7 @@
 
 const Quotation = require("../models/quotations");
 const Request = require("../models/requests");
+const Feedback = require("../models/feedback");
 
 // Submit Quotation - Driver
 const submitQuotation = async (req, res) => {
@@ -56,6 +57,10 @@ const submitQuotation = async (req, res) => {
             vehicleNumber,
             amount
         });
+
+        // Mark that a driver has submitted a quotation
+        request.hasQuotation = true;
+        await request.save();
 
         res.status(201).json({
             success: true,
@@ -133,7 +138,7 @@ const deleteQuotation = async (req, res) => {
 };
 
 
-// Customer Views Quotations
+// Customer Views Quotations with Driver Reviews
 const getRequestQuotations = async (req, res) => {
     try {
         const request = await Request.findOne({
@@ -154,9 +159,32 @@ const getRequestQuotations = async (req, res) => {
             .populate("driver", "name phone experience")
             .sort({ _id: -1 });
 
+        const quotationsWithReviews = await Promise.all(
+            quotations.map(async (quotation) => {
+
+                if (!quotation.driver) {
+                    return {
+                        ...quotation.toObject(),
+                        reviews: []
+                    };
+                }
+
+                const reviews = await Feedback.find({
+                    driver: quotation.driver._id
+                })
+                    .populate("customer", "name")
+                    .select("rating feedback customer");
+
+                return {
+                    ...quotation.toObject(),
+                    reviews
+                };
+            })
+        );
+
         res.status(200).json({
             success: true,
-            quotations
+            quotations: quotationsWithReviews
         });
 
     } catch (error) {
@@ -236,6 +264,7 @@ const acceptQuotation = async (req, res) => {
     }
 };
 
+
 // Customer Rejects Quotation
 const rejectQuotation = async (req, res) => {
     try {
@@ -290,6 +319,8 @@ const rejectQuotation = async (req, res) => {
         });
     }
 };
+
+
 module.exports = {
     submitQuotation,
     getMyQuotations,

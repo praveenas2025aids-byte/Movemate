@@ -94,6 +94,17 @@ const updateRequest = async (req, res) => {
             });
         }
 
+        const existingQuotation = await Quotation.exists({
+            request: request._id
+        });
+
+        if (request.hasQuotation || existingQuotation) {
+            return res.status(400).json({
+                success: false,
+                message: "You cannot edit this request because a driver has submitted a quotation"
+            });
+        }
+
         request.goodsType = goodsType;
         request.description = description;
         request.from = from;
@@ -138,6 +149,17 @@ const deleteRequest = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "You cannot delete this request"
+            });
+        }
+
+        const existingQuotation = await Quotation.exists({
+            request: request._id
+        });
+
+        if (request.hasQuotation || existingQuotation) {
+            return res.status(400).json({
+                success: false,
+                message: "You cannot delete this request because a driver has submitted a quotation"
             });
         }
 

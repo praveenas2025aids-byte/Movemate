@@ -104,7 +104,7 @@ function ViewQuotations() {
                 </h1>
 
                 <p className="text-slate-500 text-center mb-10">
-                    Compare driver details and quotation amounts
+                    Compare driver details, customer reviews and quotation amounts
                 </p>
 
                 {!requestId ? (
@@ -125,23 +125,91 @@ function ViewQuotations() {
                                 key={quotation._id}
                                 className="bg-white p-6 rounded-2xl shadow-lg"
                             >
-                                <h2 className="text-xl font-bold text-blue-900 mb-5">
+
+                                <h2 className="text-xl font-bold text-blue-900 mb-4">
                                     Driver Details
                                 </h2>
 
-                                <div className="space-y-3">
-                                    <p><b>Driver Name:</b> {quotation.driver?.name}</p>
-                                    <p><b>Phone:</b> {quotation.driver?.phone}</p>
-                                    <p><b>Experience:</b> {quotation.driver?.experience}</p>
-                                    <hr />
-                                    <p><b>Vehicle Type:</b> {quotation.vehicleType}</p>
-                                    <p><b>Vehicle Number:</b> {quotation.vehicleNumber}</p>
-                                    <p><b>Amount:</b> ₹{quotation.amount}</p>
-                                    <p><b>Status:</b> {quotation.status}</p>
+                                <div className="space-y-2">
+                                    <p>
+                                        <b>Driver Name:</b>{" "}
+                                        {quotation.driver?.name || "Not available"}
+                                    </p>
+
+                                    <p>
+                                        <b>Phone:</b>{" "}
+                                        {quotation.driver?.phone || "Not available"}
+                                    </p>
+
+                                    <p>
+                                        <b>Experience:</b>{" "}
+                                        {quotation.driver?.experience || "Not available"}
+                                    </p>
+                                </div>
+
+                                <hr className="my-5" />
+
+                                <h2 className="text-xl font-bold text-blue-900 mb-4">
+                                    Previous Customer Reviews
+                                </h2>
+
+                                {quotation.reviews?.length > 0 ? (
+                                    <div className="space-y-3">
+
+                                        {quotation.reviews.map((review) => (
+                                            <div
+                                                key={review._id}
+                                                className="bg-slate-50 border border-slate-200 p-4 rounded-lg"
+                                            >
+                                                <p>
+                                                    <b>Customer Name:</b>{" "}
+                                                    {review.customer?.name || "Customer"}
+                                                </p>
+
+                                                <p>
+                                                    <b>Rating:</b> {review.rating} / 5
+                                                </p>
+
+                                                <p>
+                                                    <b>Feedback:</b> {review.feedback}
+                                                </p>
+                                            </div>
+                                        ))}
+
+                                    </div>
+                                ) : (
+                                    <p className="text-slate-500">
+                                        No previous reviews for this driver.
+                                    </p>
+                                )}
+
+                                <hr className="my-5" />
+
+                                <h2 className="text-xl font-bold text-blue-900 mb-4">
+                                    Quotation Details
+                                </h2>
+
+                                <div className="space-y-2">
+                                    <p>
+                                        <b>Vehicle Type:</b> {quotation.vehicleType}
+                                    </p>
+
+                                    <p>
+                                        <b>Vehicle Number:</b> {quotation.vehicleNumber}
+                                    </p>
+
+                                    <p>
+                                        <b>Amount:</b> ₹{quotation.amount}
+                                    </p>
+
+                                    <p>
+                                        <b>Status:</b> {quotation.status}
+                                    </p>
                                 </div>
 
                                 {quotation.status === "Pending" && (
                                     <div className="flex gap-3 mt-6">
+
                                         <button
                                             onClick={() => acceptQuotation(quotation._id)}
                                             className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700"
@@ -155,6 +223,7 @@ function ViewQuotations() {
                                         >
                                             Reject
                                         </button>
+
                                     </div>
                                 )}
 
